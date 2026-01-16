@@ -1,0 +1,615 @@
+import type {
+  ServiceCategory,
+  ServiceItem,
+  Package,
+  Testimonial,
+  GalleryItem,
+  EventType,
+} from './types';
+
+// ============================================
+// SERVICE CATEGORIES
+// ============================================
+export const serviceCategories: {
+  id: ServiceCategory;
+  name: string;
+  description: string;
+  icon: string;
+  image: string;
+}[] = [
+  {
+    id: 'event-styling',
+    name: 'Event Styling & Decor',
+    description: 'Transform your venue with stunning themes, florals, backdrops, and centerpieces',
+    icon: 'palette',
+    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800',
+  },
+  {
+    id: 'tents-structures',
+    name: 'Tents & Structures',
+    description: 'Premium tent solutions from pagodas to clear-span marquees for any event size',
+    icon: 'tent',
+    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
+  },
+  {
+    id: 'chairs-furniture',
+    name: 'Chairs & Furniture',
+    description: 'Elegant seating from Chiavari to VIP lounges, tables, and accessories',
+    icon: 'armchair',
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
+  },
+  {
+    id: 'lighting-effects',
+    name: 'Lighting & Special Effects',
+    description: 'Create atmosphere with LED installations, fog machines, and spectacular effects',
+    icon: 'sparkles',
+    image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800',
+  },
+  {
+    id: 'entertainment-media',
+    name: 'Entertainment & Media',
+    description: 'DJs, live bands, photography, videography, and drone coverage',
+    icon: 'music',
+    image: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=800',
+  },
+  {
+    id: 'catering-beverages',
+    name: 'Catering & Beverages',
+    description: 'Gourmet catering, custom cakes, dessert bars, and beverage stations',
+    icon: 'utensils',
+    image: 'https://images.unsplash.com/photo-1555244162-803834f70033?w=800',
+  },
+  {
+    id: 'event-planning',
+    name: 'Event Planning',
+    description: 'Full planning, partial planning, and day-of coordination services',
+    icon: 'clipboard',
+    image: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800',
+  },
+  {
+    id: 'corporate-branding',
+    name: 'Corporate & Branding',
+    description: 'Branded stages, signage, exhibitions, and corporate event solutions',
+    icon: 'building',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+  },
+];
+
+// ============================================
+// SERVICES
+// ============================================
+export const services: ServiceItem[] = [
+  // Event Styling
+  {
+    id: 'svc-001',
+    name: 'Floral Arrangements',
+    description: 'Stunning floral centerpieces, bouquets, and venue decorations',
+    category: 'event-styling',
+    basePrice: 150,
+    priceUnit: 'per_item',
+    images: ['https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=800'],
+    isAvailable: true,
+    variants: [
+      { id: 'v1', name: 'Basic Arrangement', priceModifier: 0 },
+      { id: 'v2', name: 'Premium Arrangement', priceModifier: 100 },
+      { id: 'v3', name: 'Luxury Arrangement', priceModifier: 250 },
+    ],
+  },
+  {
+    id: 'svc-002',
+    name: 'Custom Backdrop',
+    description: 'Personalized photo backdrops with your design and branding',
+    category: 'event-styling',
+    basePrice: 500,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1478146059778-26028b07395a?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-003',
+    name: 'Balloon Installations',
+    description: 'Creative balloon arches, columns, and ceiling installations',
+    category: 'event-styling',
+    basePrice: 300,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800'],
+    isAvailable: true,
+  },
+  // Chairs & Furniture
+  {
+    id: 'svc-010',
+    name: 'Chiavari Chairs',
+    description: 'Elegant Chiavari chairs available in gold, silver, white, and clear',
+    category: 'chairs-furniture',
+    basePrice: 8,
+    priceUnit: 'per_item',
+    images: ['https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=800'],
+    isAvailable: true,
+    variants: [
+      { id: 'cv1', name: 'Gold', priceModifier: 0, color: '#D4AF37' },
+      { id: 'cv2', name: 'Silver', priceModifier: 0, color: '#C0C0C0' },
+      { id: 'cv3', name: 'White', priceModifier: 0, color: '#FFFFFF' },
+      { id: 'cv4', name: 'Clear', priceModifier: 2, color: 'transparent' },
+    ],
+    minQuantity: 50,
+  },
+  {
+    id: 'svc-011',
+    name: 'Banquet Chairs',
+    description: 'Comfortable banquet chairs with cushioned seats',
+    category: 'chairs-furniture',
+    basePrice: 5,
+    priceUnit: 'per_item',
+    images: ['https://images.unsplash.com/photo-1503602642458-232111445657?w=800'],
+    isAvailable: true,
+    minQuantity: 50,
+  },
+  {
+    id: 'svc-012',
+    name: 'VIP Lounge Set',
+    description: 'Premium lounge furniture including sofas, ottomans, and coffee tables',
+    category: 'chairs-furniture',
+    basePrice: 800,
+    priceUnit: 'per_day',
+    images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-013',
+    name: 'Round Banquet Tables',
+    description: '6ft round tables seating 8-10 guests',
+    category: 'chairs-furniture',
+    basePrice: 25,
+    priceUnit: 'per_item',
+    images: ['https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800'],
+    isAvailable: true,
+  },
+  // Tents & Structures
+  {
+    id: 'svc-020',
+    name: 'Frame Tent',
+    description: 'Versatile frame tents for all occasions',
+    category: 'tents-structures',
+    basePrice: 1500,
+    priceUnit: 'per_day',
+    images: ['https://images.unsplash.com/photo-1478827536114-da961b7f86d2?w=800'],
+    isAvailable: true,
+    variants: [
+      { id: 't1', name: '10x10m (100 guests)', priceModifier: 0 },
+      { id: 't2', name: '15x15m (200 guests)', priceModifier: 800 },
+      { id: 't3', name: '20x20m (400 guests)', priceModifier: 1500 },
+    ],
+  },
+  {
+    id: 'svc-021',
+    name: 'Clear Span Marquee',
+    description: 'Elegant clear-span marquee with no center poles',
+    category: 'tents-structures',
+    basePrice: 3000,
+    priceUnit: 'per_day',
+    images: ['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-022',
+    name: 'Pagoda Tent',
+    description: 'Stylish pagoda tents perfect for outdoor events',
+    category: 'tents-structures',
+    basePrice: 800,
+    priceUnit: 'per_day',
+    images: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800'],
+    isAvailable: true,
+  },
+  // Entertainment & Media
+  {
+    id: 'svc-030',
+    name: 'Professional DJ',
+    description: 'Experienced DJ with premium sound system',
+    category: 'entertainment-media',
+    basePrice: 800,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-031',
+    name: 'Photography Package',
+    description: 'Professional photographer with edited photos',
+    category: 'entertainment-media',
+    basePrice: 1200,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800'],
+    isAvailable: true,
+    variants: [
+      { id: 'p1', name: 'Basic (4 hours)', priceModifier: 0 },
+      { id: 'p2', name: 'Standard (8 hours)', priceModifier: 600 },
+      { id: 'p3', name: 'Premium (Full day + 2nd shooter)', priceModifier: 1200 },
+    ],
+  },
+  {
+    id: 'svc-032',
+    name: 'Videography Package',
+    description: 'Cinematic video coverage with highlight reel',
+    category: 'entertainment-media',
+    basePrice: 1500,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-033',
+    name: 'Live Band',
+    description: 'Professional live band for cocktails and reception',
+    category: 'entertainment-media',
+    basePrice: 2500,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800'],
+    isAvailable: true,
+  },
+  // Lighting & Effects
+  {
+    id: 'svc-040',
+    name: 'LED Uplighting',
+    description: 'Wireless LED uplights to transform your venue',
+    category: 'lighting-effects',
+    basePrice: 15,
+    priceUnit: 'per_item',
+    images: ['https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800'],
+    isAvailable: true,
+    minQuantity: 10,
+  },
+  {
+    id: 'svc-041',
+    name: 'Cold Spark Machines',
+    description: 'Safe indoor pyrotechnic effects for dramatic moments',
+    category: 'lighting-effects',
+    basePrice: 400,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-042',
+    name: 'Dancing on Clouds',
+    description: 'Low-lying fog effect for first dance magic',
+    category: 'lighting-effects',
+    basePrice: 350,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800'],
+    isAvailable: true,
+  },
+  // Catering
+  {
+    id: 'svc-050',
+    name: 'Full Catering Service',
+    description: 'Complete catering with appetizers, mains, and desserts',
+    category: 'catering-beverages',
+    basePrice: 75,
+    priceUnit: 'per_guest',
+    images: ['https://images.unsplash.com/photo-1555244162-803834f70033?w=800'],
+    isAvailable: true,
+    variants: [
+      { id: 'c1', name: 'Silver Menu', priceModifier: 0 },
+      { id: 'c2', name: 'Gold Menu', priceModifier: 25 },
+      { id: 'c3', name: 'Platinum Menu', priceModifier: 50 },
+    ],
+  },
+  {
+    id: 'svc-051',
+    name: 'Custom Wedding Cake',
+    description: 'Bespoke wedding cakes crafted to your design',
+    category: 'catering-beverages',
+    basePrice: 600,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-052',
+    name: 'Cocktail Bar',
+    description: 'Professional bartenders with premium cocktail menu',
+    category: 'catering-beverages',
+    basePrice: 1200,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800'],
+    isAvailable: true,
+  },
+  // Event Planning
+  {
+    id: 'svc-060',
+    name: 'Full Event Planning',
+    description: 'Complete planning from concept to execution',
+    category: 'event-planning',
+    basePrice: 5000,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-061',
+    name: 'Day-of Coordination',
+    description: 'Professional coordination on your event day',
+    category: 'event-planning',
+    basePrice: 1500,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800'],
+    isAvailable: true,
+  },
+  // Corporate & Branding
+  {
+    id: 'svc-070',
+    name: 'Branded Stage Design',
+    description: 'Custom stage with corporate branding and signage',
+    category: 'corporate-branding',
+    basePrice: 3500,
+    priceUnit: 'per_event',
+    images: ['https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'],
+    isAvailable: true,
+  },
+  {
+    id: 'svc-071',
+    name: 'Exhibition Booth',
+    description: 'Professional exhibition booth setup',
+    category: 'corporate-branding',
+    basePrice: 2000,
+    priceUnit: 'per_day',
+    images: ['https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800'],
+    isAvailable: true,
+  },
+];
+
+// ============================================
+// PACKAGES
+// ============================================
+export const packages: Package[] = [
+  {
+    id: 'pkg-001',
+    name: 'Essential',
+    tier: 'basic',
+    eventTypes: ['wedding', 'birthday', 'anniversary'],
+    description: 'Perfect for intimate celebrations with essential services',
+    features: [
+      'Basic venue styling',
+      'Standard seating (up to 100 guests)',
+      'Sound system rental',
+      'Day-of coordination',
+      'Basic photography (4 hours)',
+    ],
+    includedServices: ['svc-011', 'svc-030', 'svc-061'],
+    basePrice: 3500,
+    guestCapacity: { min: 20, max: 100 },
+    images: ['https://images.unsplash.com/photo-1519741497674-611481863552?w=800'],
+  },
+  {
+    id: 'pkg-002',
+    name: 'Classic',
+    tier: 'standard',
+    eventTypes: ['wedding', 'corporate', 'birthday'],
+    description: 'A comprehensive package for memorable events',
+    features: [
+      'Elegant venue styling & florals',
+      'Chiavari chairs (up to 200 guests)',
+      'Professional DJ & MC',
+      'Full photography coverage',
+      'Basic videography',
+      'Catering coordination',
+      'Day-of coordination',
+    ],
+    includedServices: ['svc-001', 'svc-010', 'svc-030', 'svc-031', 'svc-061'],
+    basePrice: 8500,
+    guestCapacity: { min: 50, max: 200 },
+    images: ['https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800'],
+    popular: true,
+  },
+  {
+    id: 'pkg-003',
+    name: 'Premium',
+    tier: 'premium',
+    eventTypes: ['wedding', 'corporate', 'product-launch'],
+    description: 'Luxury experience with premium services',
+    features: [
+      'Premium venue styling & custom backdrop',
+      'Designer floral arrangements',
+      'Chiavari chairs & VIP lounge',
+      'Frame tent (if outdoor)',
+      'Professional DJ, MC & live music',
+      'Full photo & video coverage',
+      'Drone coverage',
+      'LED uplighting & effects',
+      'Full catering service',
+      'Full event planning',
+    ],
+    includedServices: ['svc-001', 'svc-002', 'svc-010', 'svc-012', 'svc-020', 'svc-030', 'svc-031', 'svc-032', 'svc-040', 'svc-050', 'svc-060'],
+    basePrice: 18000,
+    guestCapacity: { min: 100, max: 400 },
+    images: ['https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800'],
+  },
+  {
+    id: 'pkg-004',
+    name: 'Royal',
+    tier: 'royal',
+    eventTypes: ['wedding', 'corporate', 'product-launch', 'conference'],
+    description: 'The ultimate bespoke event experience',
+    features: [
+      'Bespoke venue transformation',
+      'Luxury floral & decor installations',
+      'Premium furniture & VIP areas',
+      'Clear-span marquee (if outdoor)',
+      'Live band & celebrity DJ',
+      'Multi-camera video production',
+      'Cold sparks & special effects',
+      'Gourmet catering & champagne bar',
+      'Full planning & unlimited coordination',
+      'Guest concierge service',
+      'Post-event highlight film',
+    ],
+    includedServices: ['svc-001', 'svc-002', 'svc-003', 'svc-010', 'svc-012', 'svc-021', 'svc-030', 'svc-031', 'svc-032', 'svc-033', 'svc-040', 'svc-041', 'svc-042', 'svc-050', 'svc-051', 'svc-052', 'svc-060'],
+    basePrice: 45000,
+    guestCapacity: { min: 200, max: 1000 },
+    images: ['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800'],
+  },
+];
+
+// ============================================
+// EVENT TYPES
+// ============================================
+export const eventTypes: { id: EventType; name: string; description: string; image: string }[] = [
+  {
+    id: 'wedding',
+    name: 'Weddings',
+    description: 'Create your dream wedding with our comprehensive wedding services',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
+  },
+  {
+    id: 'corporate',
+    name: 'Corporate Events',
+    description: 'Professional events that reflect your brand identity',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+  },
+  {
+    id: 'birthday',
+    name: 'Birthdays',
+    description: 'Celebrate milestones with unforgettable birthday parties',
+    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800',
+  },
+  {
+    id: 'conference',
+    name: 'Conferences',
+    description: 'Seamless conference and seminar management',
+    image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800',
+  },
+  {
+    id: 'product-launch',
+    name: 'Product Launches',
+    description: 'Make a lasting impression with spectacular product reveals',
+    image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800',
+  },
+  {
+    id: 'graduation',
+    name: 'Graduations',
+    description: 'Honor achievements with memorable graduation celebrations',
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800',
+  },
+];
+
+// ============================================
+// TESTIMONIALS
+// ============================================
+export const testimonials: Testimonial[] = [
+  {
+    id: 'test-001',
+    clientName: 'Sarah & Michael Thompson',
+    clientTitle: 'Wedding Couple',
+    clientAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
+    eventType: 'wedding',
+    rating: 5,
+    content: 'Royalty Events made our dream wedding a reality. Every detail was perfect, from the stunning floral arrangements to the seamless coordination. Our guests are still talking about it!',
+    date: new Date('2024-06-15'),
+    featured: true,
+  },
+  {
+    id: 'test-002',
+    clientName: 'David Chen',
+    clientTitle: 'CEO, TechVentures Inc.',
+    clientAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200',
+    eventType: 'corporate',
+    rating: 5,
+    content: 'The product launch they organized exceeded all expectations. Professional, creative, and absolutely flawless execution. Highly recommend for corporate events.',
+    date: new Date('2024-08-20'),
+    featured: true,
+  },
+  {
+    id: 'test-003',
+    clientName: 'Amanda Roberts',
+    clientTitle: 'Mother of the Birthday Girl',
+    clientAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200',
+    eventType: 'birthday',
+    rating: 5,
+    content: 'My daughter\'s 16th birthday was absolutely magical. The decor, entertainment, and attention to detail made it a day she\'ll never forget. Thank you, Royalty Events!',
+    date: new Date('2024-07-10'),
+    featured: true,
+  },
+  {
+    id: 'test-004',
+    clientName: 'James & Patricia Okonkwo',
+    clientTitle: 'Wedding Couple',
+    clientAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200',
+    eventType: 'wedding',
+    rating: 5,
+    content: 'From the first consultation to the last dance, Royalty Events handled everything with grace and professionalism. They truly understand what "royalty" means.',
+    date: new Date('2024-09-05'),
+  },
+  {
+    id: 'test-005',
+    clientName: 'Dr. Elizabeth Ngozi',
+    clientTitle: 'Conference Organizer',
+    clientAvatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200',
+    eventType: 'conference',
+    rating: 5,
+    content: 'Our medical conference was perfectly organized. The technical setup, catering, and overall logistics were handled impeccably. Will definitely work with them again.',
+    date: new Date('2024-10-12'),
+  },
+];
+
+// ============================================
+// GALLERY
+// ============================================
+export const galleryItems: GalleryItem[] = [
+  {
+    id: 'gal-001',
+    title: 'Elegant Garden Wedding',
+    description: 'A romantic outdoor wedding with soft florals and fairy lights',
+    eventType: 'wedding',
+    images: [
+      'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800',
+      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
+    ],
+    date: new Date('2024-05-20'),
+    featured: true,
+  },
+  {
+    id: 'gal-002',
+    title: 'Corporate Gala Night',
+    description: 'Annual corporate gala with elegant staging and lighting',
+    eventType: 'corporate',
+    images: [
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800',
+    ],
+    date: new Date('2024-06-15'),
+    featured: true,
+  },
+  {
+    id: 'gal-003',
+    title: 'Magical Birthday Celebration',
+    description: 'A whimsical birthday party with stunning balloon installations',
+    eventType: 'birthday',
+    images: [
+      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800',
+      'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=800',
+    ],
+    date: new Date('2024-07-10'),
+  },
+  {
+    id: 'gal-004',
+    title: 'Tech Product Launch',
+    description: 'Modern product launch with innovative staging and media',
+    eventType: 'product-launch',
+    images: [
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800',
+      'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800',
+    ],
+    date: new Date('2024-08-25'),
+  },
+];
+
+// ============================================
+// STATS
+// ============================================
+export const companyStats = [
+  { value: '500+', label: 'Events Delivered' },
+  { value: '50K+', label: 'Happy Guests' },
+  { value: '15+', label: 'Years Experience' },
+  { value: '98%', label: 'Client Satisfaction' },
+];
